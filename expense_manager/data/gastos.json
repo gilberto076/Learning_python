@@ -71,8 +71,8 @@
   },
   {
     "id": "dbbb580e-bef7-4a97-98c5-6468e521e131",
-    "description": "vinagre",
-    "amount": 100.0,
+    "description": "vinagre para limpiar oxido de tanque",
+    "amount": "75",
     "category": "Transportation",
     "date": "2026-11-26"
   }

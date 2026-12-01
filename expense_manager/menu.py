@@ -1,6 +1,6 @@
 
 
-from expense_service import add_expense, get_one_expense, prompt_validated, edit_expense
+from expense_service import add_expense, prompt_validated, edit_expense,prompt_edit_expense
 from validators import (
     validate_required,
     validate_amount,
@@ -74,12 +74,12 @@ def show_categories():
         print(category)
 
 
-""""
+
 def handle_edit_expense():
     print("Editing an expense...")
 
     # Step 1: Find the expense
-    prompt_edit_expense()
+    expense_id = prompt_edit_expense()
 
     # Step 2: Initialize optional changes
     description = None
@@ -130,7 +130,7 @@ def handle_edit_expense():
         print("Could" \
         " not update the expense.")
 
-"""
+
 
 
 
