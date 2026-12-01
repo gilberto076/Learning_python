@@ -1,6 +1,6 @@
 
 
-from expense_service import add_expense, prompt_validated
+from expense_service import add_expense, get_one_expense, prompt_validated, edit_expense
 from validators import (
     validate_required,
     validate_amount,
@@ -74,13 +74,63 @@ def show_categories():
         print(category)
 
 
+""""
 def handle_edit_expense():
-    ...
+    print("Editing an expense...")
 
+    # Step 1: Find the expense
+    prompt_edit_expense()
 
+    # Step 2: Initialize optional changes
+    description = None
+    amount = None
+    category = None
+    date = None
 
+    # Step 3: Ask which fields should change
+    if input("Change description? (y/n): ").strip().lower() == "y":
+        description = prompt_validated(
+            "Enter new description: ",
+            validate_required,
+            "Description"
+        )
 
+    if input("Change amount? (y/n): ").strip().lower() == "y":
+        amount = prompt_validated(
+            "Enter new amount: ",
+            validate_amount
+        )
 
+    if input("Change category? (y/n): ").strip().lower() == "y":
+        show_categories()
+        category = prompt_validated(
+            "Enter category: ",
+            validate_category,
+            categories
+        )
+
+    if input("Change date? (y/n): ").strip().lower() == "y":
+        date = prompt_validated(
+            "Enter date (DD/MM/YYYY): ",
+            validate_date
+        )
+
+    # Step 4: Execute the update
+    updated_expense = edit_expense(
+        expense_id=expense_id,
+        description=description,
+        amount=amount,
+        category=category,
+        date=date
+    )
+
+    if updated_expense:
+        print("Expense updated successfully!")
+    else:
+        print("Could" \
+        " not update the expense.")
+
+"""
 
 
 
@@ -99,7 +149,8 @@ def run_menu():
         if choice == 1:
             handle_add_expense()
         elif choice == 2:
-            handle_edit_expense()
+            ...
+          #  handle_edit_expense()
         elif choice == 3:
             handle_delete_expense()
         elif choice == 4:

@@ -21,7 +21,7 @@ def load_expenses(archivo="data/gastos.json"):
             # Return an empty list if the file is empty or contains invalid JSON.
             return []
 
-def save_expenses(nuevo_gasto, archivo="data/gastos.json"):
+def save_new_expenses(nuevo_gasto, archivo="data/gastos.json"):
     # Load the current expense list so we can append the new expense.
     gastos = load_expenses(archivo)
 
@@ -31,6 +31,12 @@ def save_expenses(nuevo_gasto, archivo="data/gastos.json"):
     # Save the complete list back to the JSON file.
     with open(archivo, "w") as f:
         json.dump(gastos, f, default=str, indent=2)
+
+
+def save_all_expenses(expenses, archivo="data/gastos.json"):
+    with open(archivo, "w") as f:
+        json.dump(expenses, f, default=str, indent=2)
+
 
 
 # generation: uses id_exists
@@ -43,7 +49,6 @@ def generate_unique_id(existing):
     return new_id
 
 
-    save_expenses(expense)
 
 def search_expense_by_id(expense_id, expenses=None):
     if expenses is None:

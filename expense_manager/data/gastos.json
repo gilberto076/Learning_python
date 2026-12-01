@@ -68,5 +68,12 @@
     "amount": "60",
     "category": "Food",
     "date": "2026-11-20"
+  },
+  {
+    "id": "dbbb580e-bef7-4a97-98c5-6468e521e131",
+    "description": "vinagre",
+    "amount": 100.0,
+    "category": "Transportation",
+    "date": "2026-11-26"
   }
 ]
